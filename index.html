@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>네이버 로드뷰</title>
+    <script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=YOUR_CLIENT_ID&submodules=panorama"></script>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; }
+        #pano { width: 100%; height: 100%; } /* 화면 꽉 차게 설정 */
+    </style>
+</head>
+<body>
+    <div id="pano"></div>
+
+    <script>
+        // 로드뷰를 띄울 중심 좌표 설정 (예: 서울 시청)
+        var targetLatLng = new naver.maps.LatLng(37.5666102, 126.9783881);
+
+        // 파노라마 객체 생성 및 div 요소에 바인딩
+        var pano = new naver.maps.Panorama("pano", {
+            position: targetLatLng,
+            pov: {
+                pan: -135, // 좌우 회전 각도
+                tilt: 29,  // 상하 기울기
+                fov: 100   // 줌 레벨 (시야각)
+            }
+        });
+    </script>
+</body>
+</html>
